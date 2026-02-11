@@ -149,6 +149,12 @@ app.post('/send-push', async (req, res) => {
         return { success: true, endpoint: sub.endpoint };
       } catch (error) {
         console.error('Push notification failed:', error);
+        console.error('Push failed details:', {
+          statusCode: error.statusCode,
+          body: error.body,
+          endpoint: sub.endpoint,
+          message: error.message
+        });
         // If subscription is invalid, remove it from database
         if (error.statusCode === 410 || error.statusCode === 404) {
           try {

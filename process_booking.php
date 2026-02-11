@@ -158,8 +158,14 @@ if ($stmt->execute()) {
             CURLOPT_POSTFIELDS => $payload,
             CURLOPT_TIMEOUT => 5
         ]);
-        curl_exec($ch);
-        $ch = null;
+        $response = curl_exec($ch);
+        $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if ($response === false) {
+            error_log('send-push curl error: ' . curl_error($ch));
+        } else {
+            error_log('send-push http=' . $http_code . ' response=' . $response);
+        }
+        curl_close($ch);
     }
 
     // Prepare booking data
