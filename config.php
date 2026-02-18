@@ -11,7 +11,7 @@
 // Realtime Server URL (Node.js Socket.io server)
 // Production: Set REALTIME_SERVER_URL environment variable
 // Local: Falls back to http://localhost:3001
-define('REALTIME_SERVER_URL', getenv('REALTIME_SERVER_URL') ?: 'http://localhost:3001');
+define('REALTIME_SERVER_URL', getenv('REALTIME_SERVER_URL') ?: 'https://salonbooking-production.up.railway.app:13575');
 
 // Notification token for authenticating with the Node.js server
 define('NOTIFY_TOKEN', getenv('NOTIFY_TOKEN') ?: 'dev-token');
